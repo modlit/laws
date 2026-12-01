@@ -1,0 +1,25 @@
+# SINDy engine for the laws app: sparse identification of nonlinear dynamics, ported from PySINDy 2.0.0.
+# Build:  nice cargo build --release -j 4 --target wasm32-unknown-unknown
+#         cp target/wasm32-unknown-unknown/release/laws.wasm ../../public/laws/
+[package]
+name = "laws-web"
+version = "0.1.0"
+edition = "2021"
+repository = "https://github.com/modlit/laws"
+license = "MIT"
+
+[lib]
+name = "laws"
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.test]
+opt-level = 3
+
+[dependencies]
